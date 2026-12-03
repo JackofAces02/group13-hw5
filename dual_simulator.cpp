@@ -92,4 +92,7 @@ int main() {
   test_Bob_shoots();
   test_Charlie_shoots();
   test_Aaron_shoots2();
+
+  int strategy1_wins = 0;
+  int strategy2_wins = 0;
 }
