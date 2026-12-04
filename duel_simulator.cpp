@@ -7,7 +7,7 @@ using namespace std;
 // CONSTANTS //
 // --------- //
 
-const int Total_duels = 10000;
+const int total_duels = 10000;
 const int Aaron_hit_percentage = 33;
 const int Bob_hit_percentage = 50;
 const int Charlie_hit_percentage = 100;
@@ -53,7 +53,7 @@ void Aaron_shoots_2(bool B_alive, bool C_alive);
 bool roll_hit(int hit_chance_percentage);
 
 // Contract: simulate_duel //
-// @pre: use_strategy_2 is a valid boolean; Total_duels > 0.
+// @pre: use_strategy_2 is a valid boolean; total_duels > 0.
 // @post: Simulates one duel in order until one survivor remains. Returns 1 if Aaron wins, 2 if Bob wins, 3 if Charlie wins.
 // @inv  At least one contestant remains alive at termination.
 
@@ -81,7 +81,7 @@ void test_Aaron_shoots2(void);
 // ------ //
 
 int main() {
-  assert(Total_duels > 0);
+  assert(total_duels > 0);
   assert(Aaron_hit_percentage >= 0 && Aaron_hit_percentage <= 100);
   assert(Bob_hit_percentage >= 0 && Bob_hit_percentage <= 100);
   assert(Charlie_hit_percentage >= 0 && Charlie_hit_percentage <= 100);
@@ -97,16 +97,16 @@ int main() {
   int strategy1_wins = 0;
   int strategy2_wins = 0;
 
-  cout << "Starting Strategy 1 simulation (" << TOTAL_DUELS << " runs)...\n";
-  run_strategy_simulation(TOTAL_DUELS, false, strategy1_aaron_wins);
+  cout << "Starting Strategy 1 simulation (" << total_duels << " runs)...\n";
+  run_strategy_simulation(total_duels, false, strategy1_wins);
 
-  cout << "Starting Strategy 2 simulation (" << TOTAL_DUELS << " runs)...\n";
-  run_strategy_simulation(TOTAL_DUELS, true, strategy2_aaron_wins);
+  cout << "Starting Strategy 2 simulation (" << total_duels << " runs)...\n";
+  run_strategy_simulation(total_duels, true, strategy2_wins);
   
   cout << "Strategy Comparison for Aaron:\n";
-  if (strategy2_aaron_wins > strategy1_aaron_wins) {
+  if (strategy2_wins > strategy1_wins) {
       cout << "Strategy 2 is better than Strategy 1.\n";
-  } else if (strategy1_aaron_wins > strategy2_aaron_wins) {
+  } else if (strategy1_wins > strategy2_wins) {
       cout << "Strategy 1 is better than Strategy 2.\n";
   } else {
       cout << "Strategy 1 and Strategy 2 perform equally.\n";
@@ -137,7 +137,7 @@ void Aaron_shoots1(bool& B_alive, bool& C_alive) {
 
     if (C_alive) {
         cout << "\t\tAaron is shooting at Charlie\n";
-        if (roll_hit(AARON_HIT_CHANCE_PCT)) {
+        if (roll_hit(Aaron_hit_percentage)) {
             C_alive = false;
             cout << "\t\tCharlie is dead.\n";
         } else {
@@ -145,7 +145,7 @@ void Aaron_shoots1(bool& B_alive, bool& C_alive) {
         }
     } else {
         cout << "\t\tAaron is shooting at Bob\n";
-        if (roll_hit(AARON_HIT_CHANCE_PCT)) {
+        if (roll_hit(Aaron_hit_percentage)) {
             B_alive = false;
             cout << "\t\tBob is dead.\n";
         } else {
@@ -167,7 +167,7 @@ void Bob_shoots(bool& A_alive, bool& C_alive) {
 
     if (C_alive) {
         cout << "\t\tBob is shooting at Charlie\n";
-        if (roll_hit(BOB_HIT_CHANCE_PCT)) {
+        if (roll_hit(Bob_hit_percentage)) {
             C_alive = false;
             cout << "\t\tCharlie is dead.\n";
         } else {
@@ -175,7 +175,7 @@ void Bob_shoots(bool& A_alive, bool& C_alive) {
         }
     } else {
         cout << "\t\tBob is shooting at Aaron\n";
-        if (roll_hit(BOB_HIT_CHANCE_PCT)) {
+        if (roll_hit(Bob_hit_percentage)) {
             A_alive = false;
             cout << "\t\tAaron is dead.\n";
         } else {
@@ -197,7 +197,7 @@ void Charlie_shoots(bool& A_alive, bool& B_alive) {
 
     if (B_alive) {
         cout << "\t\tCharlie is shooting at Bob\n";
-        if (roll_hit(CHARLIE_HIT_CHANCE_PCT)) {
+        if (roll_hit(Charlie_hit_percentage)) {
             B_alive = false;
             cout << "\t\tBob is dead.\n";
         } else {
@@ -205,7 +205,7 @@ void Charlie_shoots(bool& A_alive, bool& B_alive) {
         }
     } else {
         cout << "\t\tCharlie is shooting at Aaron\n";
-        if (roll_hit(CHARLIE_HIT_CHANCE_PCT)) {
+        if (roll_hit(Charlie_hit_percentage)) {
             A_alive = false;
             cout << "\t\tAaron is dead.\n";
         } else {
@@ -231,7 +231,7 @@ void Aaron_shoots2(bool& B_alive, bool& C_alive) {
         cout << "\t\tBoth Bob and Charlie are alive.\n";
     } else if (C_alive) {
         cout << "\t\tAaron is shooting at Charlie\n";
-        if (roll_hit(AARON_HIT_CHANCE_PCT)) {
+        if (roll_hit(Aaron_hit_percentage)) {
             C_alive = false;
             cout << "\t\tCharlie is dead.\n";
         } else {
@@ -239,7 +239,7 @@ void Aaron_shoots2(bool& B_alive, bool& C_alive) {
         }
     } else {
         cout << "\t\tAaron is shooting at Bob\n";
-        if (roll_hit(AARON_HIT_CHANCE_PCT)) {
+        if (roll_hit(Aaron_hit_percentage)) {
             B_alive = false;
             cout << "\t\tBob is dead.\n";
         } else {
