@@ -1,24 +1,10 @@
-CXX = g++
-CXXFLAGS = -std=c++17 -Wall -Wextra -pedantic
+CC=g++
 
-TARGET = duel_simulator
-SRC = duel_simulator.cpp
+all: duel_simulator.o
+	$(CC) -std=c++11 duel_simulator.o
 
-.PHONY: all run debug release clean
+duel_simulator.o: duel_simulator.cpp
+	$(CC) -c -std=c++11 duel_simulator.cpp
 
-all: $(TARGET)
-
-$(TARGET): $(SRC)
-	$(CXX) $(CXXFLAGS) -O2 $(SRC) -o $(TARGET)
-
-run: $(TARGET)
-	./$(TARGET)
-
-debug: $(SRC)
-	$(CXX) $(CXXFLAGS) -g -O0 $(SRC) -o $(TARGET)
-
-release: $(SRC)
-	$(CXX) $(CXXFLAGS) -O3 -DNDEBUG $(SRC) -o $(TARGET)
-
-clean:
-	rm -f $(TARGET) *.o
+clean: 
+	rm *.o *.out
