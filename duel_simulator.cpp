@@ -65,7 +65,7 @@ int simulate_duel(bool use_strategy_2);
 // @post: Runs num_duels duels, counts wins for Aaron, Bob, and Charlie, and prints results. Sets aaron_wins to Aaron's total wins.
 // @inv  aaron_wins + bob_wins + charlie_wins == num_duels.
 
-void run_strategy_simulation(int num_duels, bool use_strategy_2, int aaron_wins);
+void run_strategy_simulation(int num_duels, bool use_strategy_2, int& aaron_wins);
 
 // -------------- //
 // 5 Test Drivers //
