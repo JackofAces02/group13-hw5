@@ -299,6 +299,9 @@ void run_strategy_simulation(int num_duels, bool use_strategy_2, int& aaron_wins
     int bob_wins = 0;
     int charlie_wins = 0;
 
+    // Mute shot-by-shot cout output during the 10,000-duel loop
+    cout.setstate(ios_base::failbit);
+
     for (int i = 0; i < num_duels; ++i) {
         int winner = simulate_duel(use_strategy_2);
         if (winner == 1) {
@@ -308,9 +311,13 @@ void run_strategy_simulation(int num_duels, bool use_strategy_2, int& aaron_wins
         } else if (winner == 3) {
             ++charlie_wins;
         } else {
+            cout.clear();
             assert(false && "Invalid duel winner code");
         }
     }
+
+    // Restore cout before printing the final summary
+    cout.clear();
 
     // Contract invariant: every duel has a single winner
     assert(aaron_wins + bob_wins + charlie_wins == num_duels);
