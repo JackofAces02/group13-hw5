@@ -26,25 +26,25 @@ bool at_least_two_alive(bool A_alive, bool B_alive, bool C_alive);
 // @pre: A_alive is true; and at least one of B_alive and C_alive is true
 // @post: If Charlie is alive, Aaron shoots at Charlie; else if Bob is alive, Aaron shoots at Bob. Target becomes false on a hit; no dead target is revived.
 
-void Aaron_shoots_1(bool B_alive, bool C_alive);
+void Aaron_shoots_1(bool& B_alive, bool& C_alive);
 
 // Contract: Bob_shoots
 // @pre: B_alive is true; and at least one of A_alive and C_alive is true
 // @post: If Charlie is alive, Bob shoots at Charlie; else if Aaron is alive, Bob shoots at Aaron. Target becomes false on a hit; no dead target is revived.
 
-void Bob_shoots(bool A_alive, bool C_alive);
+void Bob_shoots(bool& A_alive, bool& C_alive);
 
 // Contract: Charlie_shoots (Shoot at most accurate living shooter)
 // @pre  C_alive is true; at least one of A_alive or B_alive is true.
 // @post If Bob is alive, Charlie shoots at Bob; else if Aaron is alive, Charlie shoots at Aaron. Target becomes false on a hit; no dead target is revived.
 
-void Charlie_shoots(bool A_alive, bool B_alive);
+void Charlie_shoots(bool& A_alive, bool& B_alive);
 
 // Contract: Aaron_shoots_2 (Strategy 2)
 // @pre: A_alive is true; at least one of B_alive or C_alive is true.
 // @post: If both B_alive and C_alive are true, intentionally misses (neither changes). Otherwise shoots at Charlie if alive, else Bob if alive. No dead target is revived.
 
-void Aaron_shoots_2(bool B_alive, bool C_alive);
+void Aaron_shoots_2(bool& B_alive, bool& C_alive);
 
 // Contract: roll_hit //
 // @pre: 0 <= hit_percentage <= 100
